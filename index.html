@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أشهى فطائر شامية - المنيو الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B6914;
+            --gold-muted: rgba(201, 162, 39, 0.15);
+            --black: #0A0A0A;
+            --black-light: #141414;
+            --black-card: #1A1A1A;
+            --black-hover: #252525;
+            --text-primary: #F5F5DC;
+            --text-secondary: #B8B8B8;
+            --text-muted: #6B6B6B;
+            --border: rgba(201, 162, 39, 0.2);
+            --border-hover: rgba(201, 162, 39, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--black);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 162, 39, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== HEADER ====== */
+        .header-main {
+            text-align: center;
+            padding: 50px 20px 30px;
+            background: var(--black-light);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .header-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .brand-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(201, 162, 39, 0.2);
+        }
+
+        .brand-tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* ====== NAVIGATION ====== */
+        .nav-section {
+            background: var(--black-light);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            margin-bottom: 30px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 22px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-btn.active:hover {
+            color: var(--black);
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        /* ====== SECTIONS ====== */
+        .menu-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 1px;
+        }
+
+        /* ====== CATEGORY CARDS ====== */
+        .category-box {
+            background: var(--black-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: border-color 0.3s ease;
+        }
+
+        .category-box:hover {
+            border-color: var(--border-hover);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold-muted);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .category-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .size-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gold-muted);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* ====== ITEMS ====== */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--black-hover);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .item-row:hover {
+            border-color: var(--border);
+            transform: translateX(-4px);
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .item-price {
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 1.1rem;
+            background: var(--gold-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        /* ====== PIZZA ORIGINAL LAYOUT ====== */
+        .pizza-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--black-hover), var(--black-card));
+            color: var(--text-primary);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .pizza-sizes-header {
+            display: flex;
+            gap: 30px;
+        }
+
+        .pizza-size-box {
+            text-align: center;
+        }
+
+        .pizza-size-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .pizza-size-price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .pizza-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .pizza-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 25px;
+            background: var(--black-hover);
+            border-radius: 15px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .pizza-item:hover {
+            border-color: var(--border);
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.1);
+        }
+
+        .pizza-item-prices {
+            display: flex;
+            gap: 30px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        /* ====== APPETIZERS ORIGINAL LAYOUT ====== */
+        .appetizer-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--black-hover), var(--black-card));
+            color: var(--text-primary);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .appetizer-sizes-header {
+            display: flex;
+            gap: 25px;
+        }
+
+        .appetizer-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .appetizer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 25px;
+            background: var(--black-hover);
+            border-radius: 15px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .appetizer-item:hover {
+            border-color: var(--border);
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.1);
+        }
+
+        .appetizer-item-prices {
+            display: flex;
+            gap: 25px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        /* ====== EXTRAS ====== */
+        .extras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .extra-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--black-hover);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .extra-row:hover {
+            border-color: var(--border);
+            transform: translateX(-4px);
+        }
+
+        .extra-name-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .extra-name-text::before {
+            content: '•';
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .extra-price-tag {
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 1.05rem;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer-main {
+            margin-top: 50px;
+            padding: 40px 20px;
+            background: var(--black-light);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .branch-box {
+            background: var(--black-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .branch-box:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .branch-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .branch-address {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .branch-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-green {
+            background: #2D6A4F;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #40916C;
+            transform: scale(1.05);
+        }
+
+        .btn-red {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-red:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .copyright {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ====== LOADER ====== */
+        .loader-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            animation: pulse 1.5s ease infinite;
+        }
+
+        .loader-bar {
+            width: 180px;
+            height: 2px;
+            background: var(--gold-muted);
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gold);
+            animation: loadProgress 1.5s ease-in-out forwards;
+        }
+
+        @keyframes loadProgress {
+            to { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* ====== SCROLLBAR ====== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .brand-title {
+                font-size: 2.2rem;
+            }
+
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pizza-header-row,
+            .appetizer-header-row {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .pizza-item,
+            .appetizer-item {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .pizza-item-prices,
+            .appetizer-item-prices {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-screen" id="loader">
+        <div class="loader-text">أشهى فطائر شامية</div>
+        <div class="loader-bar">
+            <div class="loader-fill"></div>
+        </div>
+    </div>
+
+    <!-- Background -->
+    <div class="bg-pattern"></div>
+
+    <!-- Header -->
+    <header class="header-main">
+        <h1 class="brand-title">أشهى فطائر شامية</h1>
+        <p class="brand-tagline">أصالة الطعم الشامي الأصيل</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-section">
+        <div class="container">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('grills')">
+                    <i class="fas fa-fire"></i>
+                    <span>المشويات</span>
+                </button>
+                <button class="nav-btn" onclick="showSection('shawarma')">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <span>الشاورما</span>
+                </button>
+                <button class="nav-btn" onclick="showSection('pizza')">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>البيتزا</span>
+                </button>
+                <button class="nav-btn" onclick="showSection('pastries')">
+                    <i class="fas fa-bread-slice"></i>
+                    <span>الفطائر</span>
+                </button>
+                <button class="nav-btn" onclick="showSection('appetizers')">
+                    <i class="fas fa-leaf"></i>
+                    <span>المقبلات</span>
+                </button>
+                <button class="nav-btn" onclick="showSection('extras')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>الإضافات</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- المشويات -->
+        <section id="grills" class="menu-section active">
+            <div class="section-header">
+                <h2 class="section-title">المشويات</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="category-name">اللحوم والدجاج</div>
+                </div>
+
+                <div class="size-tag">بالكيلو</div>
+                <div class="items-grid">
+                    <div class="item-row">
+                        <span class="item-name">كيلو أوصال لحم</span>
+                        <span class="item-price">140 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو كباب لحم</span>
+                        <span class="item-price">120 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو مشكل لحم</span>
+                        <span class="item-price">120 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو كباب دجاج</span>
+                        <span class="item-price">100 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو شيش طاووق</span>
+                        <span class="item-price">100 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو مشكل دجاج ولحم</span>
+                        <span class="item-price">100 ﷼</span>
+                    </div>
+                    <div class="item-row">
+                        <span class="item-name">كيلو مشكل دجاج</span>
+                        <span class="item-price">100 ﷼</span>
+                    </div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 25px;">نصف كيلو</div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">نصف كيلو أوصال لحم</span><span class="item-price">70 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو كباب لحم</span><span class="item-price">60 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو مشكل لحم</span><span class="item-price">60 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو كباب دجاج</span><span class="item-price">50 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو شيش طاووق</span><span class="item-price">50 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو مشكل دجاج ولحم</span><span class="item-price">50 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نصف كيلو مشكل دجاج</span><span class="item-price">50 ﷼</span></div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 25px;">نفر (4 أسياخ)</div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">نفر أوصال لحم</span><span class="item-price">35 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر كباب لحم</span><span class="item-price">30 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر مشكل لحم</span><span class="item-price">30 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر كباب دجاج</span><span class="item-price">25 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر شيش طاووق</span><span class="item-price">25 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر مشكل دجاج ولحم</span><span class="item-price">25 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">نفر مشكل دجاج</span><span class="item-price">25 ﷼</span></div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 25px;">سندويش</div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">سندويش أوصال لحم</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش كباب لحم</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش كباب دجاج</span><span class="item-price">7 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش شيش طاووق</span><span class="item-price">7 ﷼</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الشاورما -->
+        <section id="shawarma" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">الشاورما</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="category-name">شاورما شامية أصيلة</div>
+                </div>
+
+                <div class="size-tag">صحون</div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">صحن عربي فرط كبير</span><span class="item-price">30 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن عربي كبير جبن</span><span class="item-price">29 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن عربي كبير</span><span class="item-price">27 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن عربي فرط صغير</span><span class="item-price">25 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن عربي صغير جبن</span><span class="item-price">23 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن عربي صغير</span><span class="item-price">22 ﷼</span></div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 25px;">سندويش</div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">سندويش صاروخ جبن</span><span class="item-price">11 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش صاروخ</span><span class="item-price">10 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش فطير جبن</span><span class="item-price">9 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش فطير</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش شامي جبن</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش شامي</span><span class="item-price">7 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش صامولي جبن</span><span class="item-price">7 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">سندويش صامولي</span><span class="item-price">6 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">صحن بطاطس</span><span class="item-price">6 ﷼</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- البيتزا -->
+        <section id="pizza" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">البيتزا</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-fire-burner"></i></div>
+                    <div class="category-name">بيتزا طازجة</div>
+                </div>
+
+                <div class="pizza-header-row">
+                    <span>البيتزا</span>
+                    <div class="pizza-sizes-header">
+                        <div class="pizza-size-box">
+                            <div class="pizza-size-label">وسط</div>
+                            <div class="pizza-size-price">20 ﷼</div>
+                        </div>
+                        <div class="pizza-size-box">
+                            <div class="pizza-size-label">كبير</div>
+                            <div class="pizza-size-price">25 ﷼</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pizza-list">
+                    <div class="pizza-item">
+                        <span>بيتزا خضار جبن</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>بيتزا جبن</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>بيتزا مشكل</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>بيتزا لحم</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>بيتزا دجاج</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>بيتزا تونا</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="pizza-item">
+                        <span>عش البلبل</span>
+                        <div class="pizza-item-prices">
+                            <span>20 ﷼</span>
+                            <span>25 ﷼</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الفطائر -->
+        <section id="pastries" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">الفطائر</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-cheese"></i></div>
+                    <div class="category-name">فطائر الجبن</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">فطيرة جبن مشكل</span><span class="item-price">10 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة جبن سائل عسل</span><span class="item-price">9 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة جبن سائل زيتون</span><span class="item-price">9 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة جبن شيدر</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة جبن موزاريلا</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة جبن سائل</span><span class="item-price">8 ﷼</span></div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-jar"></i></div>
+                    <div class="category-name">فطائر اللبنة</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">فطيرة لبنة عسل</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة لبنة زيتون</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة لبنة جبن</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة لبنة زعتر</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة لبنة سادة</span><span class="item-price">7 ﷼</span></div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="category-name">فطائر اللحم</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">فطيرة مشكل لحم</span><span class="item-price">10 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة لحم</span><span class="item-price">9 ﷼</span></div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="category-name">فطائر الدجاج</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">شرائح دجاج بالجبن</span><span class="item-price">12 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة مشكل دجاج</span><span class="item-price">10 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة دجاج</span><span class="item-price">8 ﷼</span></div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="category-name">فطائر الخضار والتونا</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">فطيرة سبانخ لبنة</span><span class="item-price">9 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة سبانخ جبن</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة سبانخ</span><span class="item-price">7 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة خضار</span><span class="item-price">6 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة تونا خضار</span><span class="item-price">8 ﷼</span></div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="category-name">فطائر الزعتر والمحمرة</div>
+                </div>
+                <div class="items-grid">
+                    <div class="item-row"><span class="item-name">فطيرة زعتر جبن</span><span class="item-price">9 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة زعتر</span><span class="item-price">6 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة محمرة جبن</span><span class="item-price">8 ﷼</span></div>
+                    <div class="item-row"><span class="item-name">فطيرة محمرة</span><span class="item-price">6 ﷼</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المقبلات - التصميم الموحد -->
+        <section id="appetizers" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">المقبلات</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-bowl-food"></i></div>
+                    <div class="category-name">المقبلات</div>
+                </div>
+
+                <div class="size-tag">مقبلات مشكل</div>
+                <div class="appetizer-header-row">
+                    <span>الحجم</span>
+                    <div class="appetizer-sizes-header">
+                        <span>جامبو 22 ﷼</span>
+                        <span>كبير 17 ﷼</span>
+                        <span>وسط 11 ﷼</span>
+                        <span>صغير 8 ﷼</span>
+                    </div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 20px;">سلطة خضار</div>
+                <div class="appetizer-header-row">
+                    <span>الحجم</span>
+                    <div class="appetizer-sizes-header">
+                        <span>كبير 10 ﷼</span>
+                        <span>وسط 6 ﷼</span>
+                        <span>صغير 4 ﷼</span>
+                    </div>
+                </div>
+
+                <div class="size-tag" style="margin-top: 20px;">مقبلات باردة</div>
+                <div class="appetizer-list">
+                    <div class="appetizer-item">
+                        <span>حمص</span>
+                        <div class="appetizer-item-prices">
+                            <span>وسط 8 ﷼</span>
+                            <span>كبير 11 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="appetizer-item">
+                        <span>متبل</span>
+                        <div class="appetizer-item-prices">
+                            <span>وسط 8 ﷼</span>
+                            <span>كبير 11 ﷼</span>
+                        </div>
+                    </div>
+                    <div class="appetizer-item">
+                        <span>بابا غنوج</span>
+                        <div class="appetizer-item-prices">
+                            <span>وسط 8 ﷼</span>
+                            <span>كبير 11 ﷼</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الإضافات -->
+        <section id="extras" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">الإضافات</h2>
+            </div>
+
+            <div class="category-box">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-cart-plus"></i></div>
+                    <div class="category-name">إضافات المنيو</div>
+                </div>
+                <div class="extras-grid">
+                    <div class="extra-row"><span class="extra-name-text">صحن ثوم</span><span class="extra-price-tag">5 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة ثوم كبير</span><span class="extra-price-tag">3 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة ثوم</span><span class="extra-price-tag">1 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة شطة حار</span><span class="extra-price-tag">1 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة مخلل</span><span class="extra-price-tag">1 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة طحينة</span><span class="extra-price-tag">1 ﷼</span></div>
+                    <div class="extra-row"><span class="extra-name-text">علبة عسل</span><span class="extra-price-tag">1 ﷼</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+        <div class="footer-brand">أشهى فطائر شامية</div>
+        <div class="footer-tagline">أجود أنواع اللحوم والخضار الطازج يومياً</div>
+        
+        <div class="branches-grid">
+            <div class="branch-box">
+                <div class="branch-title"><i class="fas fa-location-dot"></i> الدعيثة</div>
+                <div class="branch-address">الشارع العام</div>
+                <div class="branch-buttons">
+                    <button class="btn-action btn-green" onclick="makeCall('0549860549')">
+                        <i class="fas fa-phone"></i> 0549860549
+                    </button>
+                    <button class="btn-action btn-red" onclick="openLocation('daitha')">
+                        <i class="fas fa-map-marker-alt"></i> الموقع
+                    </button>
+                </div>
+            </div>
+            
+            <div class="branch-box">
+                <div class="branch-title"><i class="fas fa-location-dot"></i> العزيزية</div>
+                <div class="branch-address">شارع الإمام البخاري</div>
+                <div class="branch-buttons">
+                    <button class="btn-action btn-green" onclick="makeCall('0543398826')">
+                        <i class="fas fa-phone"></i> 0543398826
+                    </button>
+                    <button class="btn-action btn-red" onclick="openLocation('bukhari')">
+                        <i class="fas fa-map-marker-alt"></i> الموقع
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2025 أشهى فطائر شامية - جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+    <script>
+        const locations = {
+            daitha: 'https://maps.app.goo.gl/tN54GScxJ1jMySNJ6',
+            bukhari: 'https://maps.app.goo.gl/2x4Dh9sVhjUbECqa9'
+        };
+
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.menu-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            document.querySelector('.nav-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Call Function
+        function makeCall(phoneNumber) {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                window.location.href = 'tel:' + phoneNumber;
+            } else {
+                navigator.clipboard.writeText(phoneNumber).then(() => {
+                    showNotification('تم نسخ الرقم: ' + phoneNumber);
+                });
+            }
+        }
+
+        // Open Location
+        function openLocation(branch) {
+            window.open(locations[branch], '_blank');
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--gold);
+                color: var(--black);
+                padding: 14px 28px;
+                border-radius: 50px;
+                font-weight: 700;
+                z-index: 10000;
+                animation: fadeIn 0.3s ease;
+                font-family: 'Tajawal', sans-serif;
+            `;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
